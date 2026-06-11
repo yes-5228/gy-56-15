@@ -2,6 +2,9 @@ services:
   backend:
     build:
       context: ./backend
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+        PIP_TRUSTED_HOST: ${PIP_TRUSTED_HOST:-pypi.tuna.tsinghua.edu.cn}
     environment:
       DJANGO_DEBUG: "1"
       CORS_ALLOW_ALL_ORIGINS: "1"
@@ -14,6 +17,8 @@ services:
   frontend:
     build:
       context: ./frontend
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmmirror.com}
     environment:
       VITE_API_PROXY: http://backend:8000
     ports:
